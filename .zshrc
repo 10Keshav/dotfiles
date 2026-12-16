@@ -119,8 +119,12 @@ function y() {
 	command rm -f -- "$tmp"
 }
 
-function tn() {
-  tmux new -s "$1" \; split-window -h -p 35
+# function tn() {
+#   tmux new -s "$1" \; split-window -h -p 35
+# }
+
+function tn () {
+  tmux new -s "$1"
 }
 
 function ta() {
@@ -139,6 +143,7 @@ alias p='ping 8.8.8.8'
 alias bat='bat -n'
 alias rg='rg --hidden'
 alias tree='ls --tree -I .git'
+alias va='source .venv/bin/activate'
 
 # idk man
 # date=$(uptime | cut -c2,3,4,5,6)
