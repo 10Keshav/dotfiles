@@ -5,7 +5,8 @@ local options = {
     cpp = { "clang-format" },
     rust = { "rustfmt" },
     -- java = { "prettier" },
-    -- python = { "prettier" },
+    python = { "black" },
+    ipynb = { "black" },
     css = { "prettier" },
     html = { "prettier" },
     javascript = { "prettier" },
@@ -18,6 +19,7 @@ local options = {
   default_format_opts = {
     lsp_format = "fallback",
   },
+
   notify_on_error = true,
   notify_no_formatters = true,
   format_on_save = {
