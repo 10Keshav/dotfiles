@@ -15,10 +15,18 @@ return {
     },
     lazy = false,
   },
+  {
+    "ajbucci/ipynb.nvim",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "neovim/nvim-lspconfig",
+    },
+    lazy = false,
+    opts = {},
+  },
   -- These are some examples, uncomment them if you want to see them work!
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    name = "render-markdown",
     lazy = false,
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" }, -- if you use the mini.nvim suite
     opts = {},
@@ -72,5 +80,25 @@ return {
       lazy = false,
       build = ":TSUpdate",
     },
+  },
+  {
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+
+    dependencies = {
+      -- optional dependencies:
+
+      -- 'nvim-telescope/telescope.nvim', -- for Lean-specific pickers
+      -- 'andymass/vim-matchup',          -- for enhanced % motion behavior
+      -- 'andrewradev/switch.vim',        -- for switch support
+      -- 'tomtom/tcomment_vim',           -- for commenting
+    },
+
+    init = function()
+      ---@type lean.Config
+      vim.g.lean_config = { -- see the manual for full configuration options
+        mappings = true,
+      }
+    end,
   },
 }
