@@ -33,7 +33,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal = "foot"
+local terminal = "kitty"
 local fileManager = "nemo"
 local menu = "rofi -show drun"
 -- local menu = "dmenu_run -sb '#3333aa' -sf '#000444' -b"
@@ -55,6 +55,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar &")
 	-- hl.exec_cmd("wbg -s ~/idkwallpapor/ideas.png")
 	hl.exec_cmd("/usr/lib/xdg-desktop-portal-wlr")
+	hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &")
 	hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -271,6 +272,13 @@ hl.window_rule({
 	float = true,
 	move = "1478 52",
 })
+
+-- temp
+-- hl.window_rule({
+-- 	name = "cargorunning",
+-- 	match = { class = "org.gtk_rs.HelloWorld1" },
+-- 	float = true,
+-- })
 
 -- layer rules
 hl.layer_rule({
