@@ -24,7 +24,15 @@ return {
     lazy = false,
     opts = {},
   },
-  -- These are some examples, uncomment them if you want to see them work!
+  {
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
+    ---@type snacks.Config
+    opts = {
+      image = { enabled = true },
+    },
+  },
   {
     "MeanderingProgrammer/render-markdown.nvim",
     lazy = false,
